@@ -18,6 +18,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - run: gh pr comment "$PR_URL" --body "Welcome to the repository!"
+        if: github.event_name == 'pull_request'
       - run: echo "This is second commit in this workflow to check actual workflow"
       - run: echo "Conditions check ${{github.event_name}}"
         if: github.event_name == 'push'
